@@ -27,7 +27,9 @@
 - 本机Skill安装以 `~/.agents/skills` 为实体目录，在 `~/.codex/skills` 创建指向同一Skill的符号链接；后续同步只更新实体目录。
 - Python代码的import统一放在文件开头，新增或修改代码时采用顶层导入。
 - 一次性验证脚本与测试文件用毕删除，不纳入Git提交。
-- 生图方法与风格分别写入 `method.txt` 和 `style.txt`，均可使用Markdown；style约束整图宏观风格，detail约束指定部分的微观细节。首轮默认省略detail，后续按画面效果主动提炼并逐步补充。
+- 生图输入按内容分工，均可使用Markdown。
+  - `method.txt` 只保存客观图片内容或参考材料，保留真实对象关系。
+  - `style.txt` 保存整图通用风格，局部画法写入 `detail.txt`。首轮未给出局部画法时默认省略detail。
   - 保留异色要求；用户未指定时，外层Agent不预先固定分区位置、空间分配或加粗名单，生成后按实际画面检查。
 - 科研图默认采用rich pastel配色，保持专业、清晰，色温不限。
   - 背景与内部元素分别配色；图标与局部背景、箭头与文字分别使用不同色相，标签沿用文字配色。
@@ -44,13 +46,18 @@
 - 主链路以 `16f3749` 为上游基线，阶段逻辑冻结。
   - `autofigure2.py` 统一入口调用 `codex_bridge.call_text/call_image`。两套英文生图模板按参考图有无分支，依次放 `<STYLE>`、`<METHOD>`，非空细节追加 `<DETAIL>`。方法事实优先，明确局部细节可覆盖一般风格默认项。所有Provider共用末尾的细节、质量与最大努力要求，Codex桥接原样传递提示词。可选细节48组组合及CLI传递检查通过，见 `outputs/detail-input-verification/checks.json`。
   - Provider固定 `openai-codex==0.156.1`。文本SDK任务隔离项目指令；生图通过 `AUTOFIGURE_IMAGE_REQUEST_DIR` 交接，30分钟超时，返回或异常均清理。此前13项交接检查与同进程真实回传通过。
-  - Skill分别准备方法与风格，首轮默认省略detail，后续从值得继承且需改进的候选图主动提炼局部细节，以文字重新生成；常规绘图读取实际输入文件；验收清除图内大标题与解释性文字补丁，候选图定稿后才回传。默认风格经独立subagent逐项审查通过。参数与交接7组检查及真实CLI帮助验证通过，证据见 `outputs/style-input-verification/`；本轮未调用真实生图。
+  - 输入分工与共享生图提示词已对齐。
+    - `method.txt` 只存客观内容或参考材料，局部画法进入 `detail.txt`，整图通用风格进入 `style.txt`。
+    - 首轮已有局部画法时据实传入。9组输入传递干运行通过，证据见 `outputs/input-role-verification/checks.json`。
 - 后处理使用Skill内的显式对象计划。
   - `compact_svg.py` 压缩SVG编辑单元；`scripts/exporter/` 导出原生形状与绑定连接符，保留语义文本框，支持单对象SVG图标、局部图片、原生表格及带XLSX的图表。使用接口见 `references/exporter.md`。
   - 导出器重新打开实际PPTX检查对象与资源，再导入渲染。报告的结构检查与人工外观、编辑验收分开；Artifact预览对自定义连接符、二次路径与自定义虚线有已复现的局限，`previewWarnings` 要求另用PPTX渲染器核验；输入不支持的样式须按参考规范化，禁止用全页图片替代交付。
   - 验证记录在 `outputs/exporter-rewrite/`，覆盖混合文本、原生C/Q曲线、连接符绑定、合并表格及图表数据。移动目标框80px后，绑定连接符宽度增加80px。一次性测试输入不提交，检查日志保留。
 - Skill安装与运行环境。
   - 本机实体目录为 `~/.agents/skills/autofigure-edit-codex`，Codex目录是符号链接。webide安装目录为 `/root/.agents/skills/autofigure-edit-codex` 和 `/root/.codex/skills/autofigure-edit-codex`；旧安装备份见 `~/.local/share/autofigure-install-backups/20261009/`。
+  - Skill随包携带默认风格 `assets/style.txt`。
+    - 与仓库根目录 `style.txt` 保持一致，生图时复制到运行目录并显式传入 `--style_file`。
+    - 仓库与本机安装各18个有效文件逐字节一致，两份Skill均通过 `quick_validate.py`。
   - webide仓库为 `/root/autofigure-edit-codex`，`.env.webide-runtime` 配置GPU离线缓存与PPT运行时。sharp位于独立 `autofigure-image-runtime`，链接到PPT运行时；STSong和Times New Roman已安装并经fontconfig确认，Linux覆盖样例导出及重新导入通过。
   - GPU启动器和SAM3运行说明见 `TUTORIAL.md`。远端真实全链路记录在 `outputs/webide-demo-001/`，此前完成H20分割、抠图和SVG优化；本次仅重验导出器。
 - 历史PII示例位于 `outputs/pii-flywheel-003/`。
@@ -66,9 +73,10 @@
   2. 使用 `/usr/bin/python3` 运行系统skill-creator的 `quick_validate.py`，该解释器具备PyYAML。
 - 运行本机真实示例。
   1. 安装项目依赖并在本机完成 `codex login`。加载本地 `.env`，本机SAM3目录通过 `PYTHONPATH="$PWD/sam3"` 提供；Cairo通过已安装的Homebrew库路径加载。
-  2. 准备 `method.txt` 并读取实际 `style.txt`；自定义风格用 `--style_file` 传入，省略时加载主程序同目录默认文件；具体安排用 `--detail_file` 传入，省略或空白时不加入细节。设置 `AUTOFIGURE_IMAGE_REQUEST_DIR` 到运行目录，启动 `.venv/bin/python -u autofigure2.py --provider codex`，显式设置优化次数。
-  3. 日志出现 `Codex image request:` 后读取请求并调用内置image-gen。查看候选图、逐项验收并定稿后才原子回传绝对路径；同一进程继续，验收占用既有30分钟等待时间。
-  4. 主程序退出后保留原始SVG，执行Skill中的压缩与PPTX导出。比较叶对象数，逐一核验语义文本框与多色密集区域，渲染后检查图形与文字。
+  2. 准备 `method.txt`，从Skill的 `assets/style.txt` 准备运行副本，按需修改后用 `--style_file` 传入。
+  3. 局部画法用 `--detail_file` 传入，省略或空白时不加入细节。按Skill示例设置交接目录，再启动主程序并显式设置优化次数。
+  4. 日志出现 `Codex image request:` 后读取请求并调用内置image-gen。查看候选图、逐项验收并定稿后才原子回传绝对路径；同一进程继续，验收占用既有30分钟等待时间。
+  5. 主程序退出后保留原始SVG，执行Skill中的压缩与PPTX导出。比较叶对象数，逐一核验语义文本框与多色密集区域，渲染后检查图形与文字。
 - 验证PPTX文件。
   1. 用 `load_workspace_dependencies` 获取桌面运行时，传入 `RUNTIME_NODE_MODULES` 和 `ARTIFACT_TOOL_PATH`，按 `references/exporter.md` 编写PPT对象计划；先检查字体可用。
   2. Presentations Skill的finalizer要求最终输出目录与校验记录分开；先校验到独立目录，再复制相同文件到交付路径。

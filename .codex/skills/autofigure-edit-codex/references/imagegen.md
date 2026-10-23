@@ -8,7 +8,9 @@
 
 先完成 [输入材料核对](../SKILL.md#输入材料)，确认当前会话提供内置image-gen工具，再启动流水线。
 
-参考图须先用图像查看工具读取，仅借鉴视觉风格。结构与布局按方法安排，风格和细节文件中的明确要求优先。
+参考图须先用图像查看工具读取，仅借鉴视觉风格。客观内容来自 `method.txt`，局部画法遵循 `detail.txt`。
+
+风格与细节文件中的明确要求优先于参考图。
 
 启动前设置 `AUTOFIGURE_IMAGE_REQUEST_DIR`，指向本次运行目录下的 `.imagegen`。
 
@@ -20,10 +22,10 @@ export AUTOFIGURE_IMAGE_REQUEST_DIR="$PWD/outputs/run-001/.imagegen"
 
 交接目录设置后，启动参数按输入类型选择：
 
-- 方法文本使用 `--method_file`，自定义风格使用 `--style_file`，省略风格参数时加载项目默认 `style.txt`。
-- 首轮默认省略 `--detail_file`，让模型按方法与整图风格自由构图；后续按实际效果逐步补充局部细节。
+- 内容材料使用 `--method_file`，风格使用 `--style_file`，默认风格见 [assets/style.txt](../assets/style.txt)。
+- 首轮未提供局部画法时省略 `--detail_file`，后续按实际效果逐步补充。
 - 参考图使用 `--reference_image_path`。
-- 已有定稿图片才使用 `--input_figure_path`；这种模式不会发布生图请求。
+- 已有定稿图片才使用 `--input_figure_path`，省略风格与细节参数；这种模式不会发布生图请求。
 
 方法文本模式发布请求后，Agent按日志中的路径处理本次调用。
 
@@ -41,7 +43,7 @@ export AUTOFIGURE_IMAGE_REQUEST_DIR="$PWD/outputs/run-001/.imagegen"
 4. 调用内置工具生成候选图，确认返回的实际图片路径，再用图像查看工具读取候选图。
 5. 按方法、实际风格及细节要求逐项验收，记录实际检查结果；发现问题先修订并复查。
    - 按Skill的图中文字规则检查全部文字。整图标题或解释性补丁须移除；需要表达的技术含义改用图形，不能靠继续贴字放行。
-   - 方法问题更新 `method.txt`，整图宏观风格更新 `style.txt`，指定部分的微观安排更新 `detail.txt`。
+   - 客观内容或参考材料修订写入 `method.txt`；整图风格写入 `style.txt`，局部画法写入 `detail.txt`。
    - 候选图有值得保留的特征且需继续改进时，主动提炼细节文件；每条指明具体模块、区域或连接。
    - 保留共享模板，将完整输入放入STYLE、METHOD、DETAIL对应区块。首次加入细节时，也须加入主程序的细节使用说明；空白细节省略该区块及说明。
    - 模板的参考图分支须与本次图片输入一致，质量要求只保留一次并放在末尾。

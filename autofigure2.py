@@ -1318,9 +1318,9 @@ def generate_figure_from_method(
     使用 LLM 生成学术风格图片
 
     Args:
-        method_text: Paper method 文本内容
+        method_text: 客观图片内容或参考材料，画法由风格与细节文件提供
         style_text: Markdown风格要求；None时读取主程序同目录的style.txt
-        detail_text: 可选Markdown绘图细节；省略或空白时不加入提示
+        detail_text: 可选Markdown局部画法；省略或空白时不加入提示
         output_path: 输出图片路径
         api_key: API Key
         model: 生图模型名称
@@ -1361,16 +1361,16 @@ def generate_figure_from_method(
     if style_text is None:
         style_text = Path(__file__).with_name("style.txt").read_text(encoding="utf-8")
 
-    prompt = """Create a clear scientific figure at the standard of a spotlight-level paper in a top-tier conference or journal. Explain the method in <METHOD> and apply the visual requirements in <STYLE>.
+    prompt = """Create a clear scientific figure at the standard of a spotlight-level paper in a top-tier conference or journal. Use the objective content or reference material in <METHOD> and apply the visual requirements in <STYLE>.
 
 Use the input sections according to their roles:
 
-- Treat <METHOD> as the source of scientific content. Preserve the stated components, their roles, and the direction and meaning of their connections.
-- Keep terminology, mathematical notation, and supplied data accurate. Include only technical claims and results supported by the method.
+- Treat <METHOD> only as objective figure content or reference material. Preserve the stated components, their roles, and the direction and meaning of their connections.
+- Keep terminology, mathematical notation, and supplied data accurate. Include only technical claims and results supported by the objective content.
 - Show the central mechanism in enough detail to explain how it works. Simplify supporting components where their meaning remains clear.
 - Treat <STYLE> as global visual requirements for the whole figure, such as its palette, typography, and visual language. Apply them without changing the scientific meaning.
 
-Design the composition around the method:
+Design the composition around the objective content:
 
 - Choose a layout that makes the main process easy to follow and important internal relationships visible.
 - Use concise labels and meaningful visual structure. Let the content determine the arrangement and visual emphasis, subject to explicit requirements in <STYLE>.
@@ -1381,8 +1381,8 @@ Design the composition around the method:
         prompt += """
 Apply the drawing decisions in <DETAIL>:
 
-- Treat <DETAIL> as local requirements for the specified modules, regions, or connections, including details to preserve and target improvements. Each requirement applies to its named part of the figure.
-- Follow the specified arrangements while preserving the scientific content in <METHOD>.
+- Treat <DETAIL> as local drawing instructions for the specified modules, regions, or connections, including details to preserve and target improvements. Each requirement applies to its named part of the figure.
+- Follow the specified drawing instructions while preserving the objective content in <METHOD>.
 - Use <DETAIL> to resolve specific visual choices that <STYLE> leaves open. Explicit local overrides in <DETAIL> take priority over general style defaults.
 - Choose unspecified details according to the method and style. The description must stand on its own; do not assume access to an earlier image.
 """
@@ -1391,7 +1391,7 @@ Apply the drawing decisions in <DETAIL>:
 Use the supplied reference image as a visual style guide:
 
 - Study its visual tone, level of abstraction, line treatment, color relationships, shading, icon design, connector appearance, and typography.
-- Carry suitable visual characteristics into the new figure. Derive the scientific content, component count, and connections from <METHOD>, and choose the layout for this method.
+- Carry suitable visual characteristics into the new figure. Derive its components and real relationships from the objective content in <METHOD>; choose the layout to explain that content.
 - Do not copy unrelated labels, technical content, or decorative elements from the reference.
 - Follow explicit requirements in <STYLE> wherever they differ from the reference. Use the reference to guide visual details that <STYLE> leaves open.
 """
@@ -3263,9 +3263,9 @@ def method_to_svg(
     完整流程：Paper Method → SVG with Icons
 
     Args:
-        method_text: Paper method 文本内容
+        method_text: 客观图片内容或参考材料，画法由风格与细节文件提供
         style_text: Markdown风格要求；None时使用项目默认style.txt
-        detail_text: 可选绘图细节，按全文传入第一阶段
+        detail_text: 可选局部画法，按全文传入第一阶段
         output_dir: 输出目录
         api_key: API Key
         base_url: API base URL
@@ -3632,8 +3632,8 @@ if __name__ == "__main__":
 
     # 输入参数
     input_group = parser.add_mutually_exclusive_group(required=True)
-    input_group.add_argument("--method_text", help="Paper method 文本内容")
-    input_group.add_argument("--method_file", default=None, help="包含 paper method 的文本文件路径")
+    input_group.add_argument("--method_text", help="客观图片内容或参考材料；画法通过风格与细节文件提供")
+    input_group.add_argument("--method_file", default=None, help="保存客观图片内容或参考材料的UTF-8文件路径")
     input_group.add_argument("--input_figure_path", default=None, help="直接导入已有的步骤一图片，跳过生图")
 
     parser.add_argument(
@@ -3643,7 +3643,7 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--detail_file", default=None,
-        help="可选UTF-8绘图细节文件（可使用Markdown）；省略或空白时不限定细节",
+        help="可选UTF-8局部画法文件（可使用Markdown）；省略或空白时不限定局部画法",
     )
 
     # 输出参数

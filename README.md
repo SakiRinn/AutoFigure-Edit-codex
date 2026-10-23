@@ -46,7 +46,9 @@ Export an editable SVG and PPTX.
 Method description: ...
 ```
 
-Save the paper method as `method.txt`. All input files accept UTF-8 Markdown.
+Save objective figure content or reference material as `method.txt`.
+
+All inputs accept UTF-8 Markdown. Put drawing instructions in the style or detail file.
 
 The CLI reads [style.txt](style.txt) beside `autofigure2.py`, independent of the working directory.
 
@@ -54,11 +56,13 @@ Copy that file to customize the style. `--style_file path/to/style.txt` replaces
 
 The English prompt places `<STYLE>` before `<METHOD>`.
 
-`style.txt` sets the global visual style. Optional `--detail_file path/to/detail.txt` adds local requirements for named parts in `<DETAIL>`.
+`style.txt` sets the global visual style.
 
-Omitted or blank details add no section. Each file should describe the complete current requirements.
+`--detail_file path/to/detail.txt` adds local drawing instructions for named parts in `<DETAIL>`.
 
-Start with method and style only, leaving the model free to compose the first figure.
+Omitted or blank details add no section. Keep each file complete and current.
+
+Start with method and style; include detail when local drawing instructions are supplied.
 
 When a promising candidate needs further work, the agent should extract useful local details and improvement targets. Add them progressively for later generations.
 

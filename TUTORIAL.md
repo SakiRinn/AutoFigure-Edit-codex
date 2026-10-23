@@ -21,8 +21,8 @@
    ```
 
 4. 在Codex中调用 `autofigure-edit-codex`，提供材料并说明目标风格。
-   - `method.txt` 保存论文方法内容，绘图风格保存为独立的 `style.txt` 。两者按UTF-8读取，可用Markdown组织。
-   - 默认风格见根目录 [style.txt](style.txt)，完整覆盖 [生图设计](.codex/skills/autofigure-edit-codex/references/design.md) 的设计要求。
+   - `method.txt` 保存客观图片内容或参考材料，局部画法写入 `detail.txt`。输入按UTF-8读取，可用Markdown组织。
+   - 默认风格随Skill分发，见 [assets/style.txt](.codex/skills/autofigure-edit-codex/assets/style.txt)，覆盖 [生图设计](.codex/skills/autofigure-edit-codex/references/design.md) 的要求。
    - Skill读取实际使用的风格文件，生成后核对方法与风格；用户指定参考图只借鉴视觉，明确风格要求优先。
    - 配套图标示例仅供Agent阅读。默认风格完成逐项覆盖审查后，常规绘图读取实际风格文件。
 5. 当前Agent用以下命令启动，并按[生图交接](.codex/skills/autofigure-edit-codex/references/imagegen.md)处理请求。
@@ -34,6 +34,7 @@
    .venv/bin/python -u autofigure2.py \
      --provider codex \
      --method_file outputs/run-001/method.txt \
+     --style_file outputs/run-001/style.txt \
      --output_dir outputs/run-001 \
      --sam_backend local \
      --optimize_iterations 1
@@ -83,14 +84,18 @@ macOS使用CairoSVG时，需要已安装Cairo动态库。Apple Silicon的Homebre
 
 ### 输入文件
 
-`--method_file` 保持原版用途，读取论文方法内容；也可通过原版的 `--method_text` 提供方法。
+`--method_file` 读取客观图片内容或参考材料，也可通过 `--method_text` 提供同类内容。
+
+`method.txt` 只保存内容事实。材料中混有画法时，将整图通用要求移入 `style.txt`，局部要求移入 `detail.txt`。
 
 风格文件的加载方式如下：
 
 - 未指定 `--style_file` 时，读取 `autofigure2.py` 同目录的默认 [style.txt](style.txt)，路径不依赖当前工作目录。
 - 指定 `--style_file` 时，该文件全文替换默认风格。按UTF-8读取，允许Markdown标题与列表。
 
-定制风格时，先复制默认文件，再调整所需条目，命令增加以下参数：
+Skill生图时从自带的 [style.txt](.codex/skills/autofigure-edit-codex/assets/style.txt) 准备运行副本，并用 `--style_file` 传入。
+
+定制风格时，修改运行目录中的副本。示例参数如下：
 
 ```bash
 --style_file outputs/run-001/style.txt
@@ -100,9 +105,9 @@ macOS使用CairoSVG时，需要已安装Cairo动态库。Apple Silicon的Homebre
 
 ### 绘图细节
 
-`style.txt` 约束整图的宏观风格，`detail.txt` 约束指定部分的微观细节。每条细节应指明模块、区域或连接。
+`style.txt` 保存整图通用风格，`detail.txt` 保存指定部分的画法，例如模块位置或连接走线。
 
-首轮默认只用method和style，让模型自由构图。根据候选图效果，后续逐步补充detail。
+首轮未给出局部画法时，只用method和style；已有要求写入detail，后续根据候选图逐步补充。
 
 `--detail_file` 按UTF-8读取，支持Markdown。省略或空白时不加入细节区块。
 
@@ -238,6 +243,7 @@ webide使用已有GPU环境；运行本版前须同步桥接代码和Skill。\
    .venv/bin/python -u /root/.local/share/autofigure-runtime/run_autofigure.py \
      --provider codex \
      --method_file outputs/run-001/method.txt \
+     --style_file outputs/run-001/style.txt \
      --output_dir outputs/run-001 \
      --sam_backend local \
      --optimize_iterations 1
