@@ -41,10 +41,10 @@ CLI语法为 `INPUT.svg OUTPUT.pptx [--plan PLAN.json]`。省略计划仅适用�
 
 ### 字体
 
-默认英文使用Times New Roman，中文优先STSong，缺失时采用NSimSun。导出器检查实际使用的字体，缺失即报错；先补齐字体再导出。
+默认英文使用Times New Roman，中文优先Microsoft YaHei，缺失时依次回退到PingFang SC与Noto Sans CJK SC。省略 `fonts.cjk` 时按该顺序自动回退；显式填写 `fonts.cjk` 时要求对应字体已安装，导出器检查实际使用的字体，缺失即报错。
 
 ```json
-{"fonts":{"latin":"Times New Roman","cjk":"STSong"},"objects":[]}
+{"fonts":{"latin":"Times New Roman","cjk":"Microsoft YaHei"},"objects":[]}
 ```
 
 文字按书写系统拆分run，保留内容与混合样式。普通文本run可显式指定 `textStyle.typeface`；此字体也必须安装。字体替换须满足交付规则并记录依据。

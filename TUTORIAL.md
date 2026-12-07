@@ -188,7 +188,7 @@ PPTX保留可转换的原生对象，定稿生成图决定最终外观，导出�
 
 生成图定稿后，SVG/PPTX除字体替换与已记录的明确生成缺陷外须一比一复刻。图标外观、配色与连线位置保持一致。
 
-中文默认华文宋体（STSong），缺失时回退到新宋体（NSimSun）。英文默认Times New Roman。字体处理遵循Skill的[文本规则](.codex/skills/autofigure-edit-codex/references/postprocess.md#文本)。
+中文默认微软雅黑（Microsoft YaHei），缺失时依次回退到PingFang SC与Noto Sans CJK SC。英文默认Times New Roman。字体处理遵循Skill的[文本规则](.codex/skills/autofigure-edit-codex/references/postprocess.md#文本)。
 
 保留文字内容及层级，允许为可读性调整换行与排版；导出前核对首选或回退字体可用。
 
@@ -253,10 +253,10 @@ webide使用已有GPU环境；运行本版前须同步桥接代码和Skill。\
    - 先验收定稿，再将图片传回远端，响应使用远端绝对路径；SDK继续处理文本请求。
    - 远端Skill安装目录为 `/root/.codex/skills/` 和 `/root/.agents/skills/`。
 5. 主流程完成后运行Skill后处理，PPTX使用 `/root/.local/share/autofigure-pptx-runtime` 中的Artifact Tool。`RUNTIME_NODE` 等变量已由 `.env.webide-runtime` 设置；使用现有安装，避免在该目录执行 `npm prune` 删除从官方包复制的依赖。
-6. 本次字体位于 `/root/.local/share/fonts/autofigure/`，Roboto采用静态Regular与Bold文件；变量字体曾导致Cairo正文错误加粗，换成静态文件并刷新字体缓存后正常。用远端Presentations Skill重新导入最终PPTX并渲染，再核对对象与备注。示例运行目录使用 `outputs/webide-demo-001/`，模型请求和各阶段日志保存在该目录。
+6. 历史示例字体位于 `/root/.local/share/fonts/autofigure/`，Roboto采用静态Regular与Bold文件；变量字体曾导致Cairo正文错误加粗，换成静态文件并刷新字体缓存后正常。用远端Presentations Skill重新导入最终PPTX并渲染，再核对对象与备注。示例运行目录使用 `outputs/webide-demo-001/`，模型请求和各阶段日志保存在该目录。
 
 `.env.webide-runtime` 记录当前主机路径，和密钥配置一样留在远端本地。备份版本位于项目同级目录及 `/root/.local/share/autofigure-install-backups/20260920/`，不参与Skill扫描。
 
-历史示例已跑通生图、GPU分割、SVG优化与PPTX导出。PPTX有7个原生文本框，整片散点保留为一张局部图片，页面背景不占对象；备注为空。历史部署记录包含原始链路5项测试与Skill后处理22项测试。此前已验证SDK 0.156.1的CLI登录状态、CUDA可用性与GPU启动器帮助命令。远端已部署图片交接与字体规则，Linux图片回传、超时清理与GPU启动器帮助检查通过；提示核对与生图验收规则随仓库版本同步；本次导出器使用独立覆盖样例验证，未重跑远端真实生图至PPTX。图形轮廓和文本布局已对照渲染；原图细微纹理与原生填充、字体抗锯齿仍有差异，本示例验证远端全链路运行，未达到逐像素复刻。
+历史示例已跑通生图、GPU分割、SVG优化与PPTX导出。PPTX有7个原生文本框，整片散点保留为一张局部图片，页面背景不占对象；备注为空。历史部署记录包含原始链路5项测试与Skill后处理22项测试。此前已验证SDK 0.156.1的CLI登录状态、CUDA可用性与GPU启动器帮助命令。远端此前已部署图片交接与旧版字体规则，Linux图片回传、超时清理与GPU启动器帮助检查通过；提示核对、生图验收与默认微软雅黑字体规则随仓库版本同步；本次导出器使用独立覆盖样例验证，未重跑远端真实生图至PPTX。图形轮廓和文本布局已对照渲染；原图细微纹理与原生填充、字体抗锯齿仍有差异，本示例验证远端全链路运行，未达到逐像素复刻。
 
-远端已安装STSong与Times New Roman，fontconfig匹配检查通过。sharp安装于 `/root/.local/share/autofigure-image-runtime`，由PPT运行时的node_modules符号链接引用；该独立目录避免改动已有Artifact Tool安装。Linux覆盖样例已完成导出与最终PPTX重新导入渲染。
+远端此前历史环境已安装STSong与Times New Roman并通过fontconfig检查；同步默认微软雅黑规则后，远端需补装Microsoft YaHei或Noto Sans CJK SC并刷新字体缓存。sharp安装于 `/root/.local/share/autofigure-image-runtime`，由PPT运行时的node_modules符号链接引用；该独立目录避免改动已有Artifact Tool安装。Linux覆盖样例已完成导出与最终PPTX重新导入渲染。

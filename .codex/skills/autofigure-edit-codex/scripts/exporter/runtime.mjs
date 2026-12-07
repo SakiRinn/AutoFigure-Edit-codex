@@ -27,10 +27,13 @@ export async function installedFonts() {
   return new Set(stdout.split(/[\n,]/).map((name) => name.trim().toLowerCase()).filter(Boolean));
 }
 
+const DEFAULT_CJK_FONTS = ["Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC"];
+
 export function fontPolicy(requested, available) {
+  const defaultCjk = DEFAULT_CJK_FONTS.find((name) => available.has(name.toLowerCase())) ?? DEFAULT_CJK_FONTS[0];
   return {
     latin: requested?.latin ?? "Times New Roman",
-    cjk: requested?.cjk ?? (available.has("stsong") ? "STSong" : "NSimSun"),
+    cjk: requested?.cjk ?? defaultCjk,
   };
 }
 
