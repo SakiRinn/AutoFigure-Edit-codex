@@ -35,7 +35,7 @@
   - 背景与内部元素分别配色；图标与局部背景、箭头与文字分别使用不同色相，标签沿用文字配色。
   - 图标采用[lineal color](.codex/skills/autofigure-edit-codex/assets/lineal_color.png)或[restrained flat](.codex/skills/autofigure-edit-codex/assets/restrained_flat.png)特征，也可融合。
   - 图标用于概括对象，具体结构优先使用形状示意；卷积核、多维参数及3D算子按内容保留立体表达。
-- 字体允许区别于生成图。中文默认微软雅黑（Microsoft YaHei），缺失时依次回退到PingFang SC与Noto Sans CJK SC；英文默认Times New Roman；生图与可编辑转换沿用此约定，保留文字内容与层级，按可读性调整排版。
+- 字体允许区别于生成图。中文默认等线（DengXian），缺失时依次回退到PingFang SC与Noto Sans CJK SC；英文默认Times New Roman；生图与可编辑转换沿用此约定，保留文字内容与层级，按可读性调整排版。
 - 科研图用图形表达机制，禁止模块名后的括号解释等文字补丁；整图标题与caption式叙述放在图外，保留必要短标签、符号及作为数据展示的原文。
 - 整图保留直角，矩形与折线禁止圆角化。箭身可为完整弧线；天然圆形图元可保留。
 - 编辑单元按语义确定。整片多色散点合为一个叶对象；同一段落的多行合为一个原生文本框，标题与正文各自独立。标题附带的括号限定语仍归入标题文本框，各单元内部保留混合字号和粗细。
@@ -58,7 +58,7 @@
   - Skill随包携带默认风格 `assets/style.txt`。
     - 与仓库根目录 `style.txt` 保持一致，生图时复制到运行目录并显式传入 `--style_file`。
     - 仓库与本机安装各18个有效文件逐字节一致，两份Skill均通过 `quick_validate.py`。
-  - webide仓库为 `/root/autofigure-edit-codex`，`.env.webide-runtime` 配置GPU离线缓存与PPT运行时。sharp位于独立 `autofigure-image-runtime`，链接到PPT运行时；远端已同步默认微软雅黑规则与两处Skill目录，实测fontconfig已装Microsoft YaHei、Noto Sans CJK SC与Times New Roman，默认策略命中Microsoft YaHei，Linux最小中文SVG导出及重新导入预览通过（空备注、 `previewComplete:true` ）。
+  - webide仓库为 `/root/autofigure-edit-codex`，`.env.webide-runtime` 配置GPU离线缓存与PPT运行时。sharp位于独立 `autofigure-image-runtime`，链接到PPT运行时；当前已切至默认等线（DengXian）规则，远端不改动系统字体目录，省略 `fonts.cjk` 时按回退链命中Noto Sans CJK SC与Times New Roman（待远端同步后重验导出）。
   - GPU启动器和SAM3运行说明见 `TUTORIAL.md`。远端真实全链路记录在 `outputs/webide-demo-001/`，此前完成H20分割、抠图和SVG优化；本次仅重验导出器。
 - 历史PII示例位于 `outputs/pii-flywheel-003/`。
   - `run.log` 记录21个图标分割与一次SVG优化，工作副本277个叶对象降至136个，26组文本合并，102个多色散点成为一个局部图片。
@@ -85,5 +85,5 @@
 
 - 运行webide GPU环境。
   1. 先同步本次主程序、桥接代码与Skill，按[远端交接](.codex/skills/autofigure-edit-codex/references/imagegen.md#远端主机)回传定稿图。加载项目 `.env` 和 `.env.webide-runtime`，用 `/root/.local/share/autofigure-runtime/run_autofigure.py` 替代CLI中的脚本路径。启动器只在进程内包装SAM3处理器，采用官方BF16上下文，再将框和分数转为NumPy兼容的FP32；阶段逻辑保持冻结，提示适配见文件树总览。
-  2. 历史SVG使用静态Roboto Regular/Bold，当前PPT按微软雅黑（缺失依次回退PingFang SC、Noto Sans CJK SC）与Times New Roman规则导出。变量字体曾使Cairo正文错误加粗，替换为静态文件并刷新字体缓存后解决。PPT文字位置须按实际渲染测量，当前示例的逐框校正记录位于 `font-alignment.json`。
+  2. 历史SVG使用静态Roboto Regular/Bold，当前PPT按等线（DengXian，缺失依次回退PingFang SC、Noto Sans CJK SC）与Times New Roman规则导出。变量字体曾使Cairo正文错误加粗，替换为静态文件并刷新字体缓存后解决。PPT文字位置须按实际渲染测量，当前示例的逐框校正记录位于 `font-alignment.json`。
   3. SVG line与path共用描边变换逻辑，均匀缩放须同步线宽。此前远端预览曾发现line缩放后描边过细，已在共享变换逻辑中修复。

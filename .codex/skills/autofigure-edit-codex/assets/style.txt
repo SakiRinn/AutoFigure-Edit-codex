@@ -154,7 +154,7 @@ Keep color meanings stable across regions:
 Use the method's terminology and keep text readable at the final display size:
 
 - Use Times New Roman for English.
-- Use Microsoft YaHei for Chinese, falling back in order to PingFang SC, then Noto Sans CJK SC.
+- Use DengXian for Chinese, falling back in order to PingFang SC, then Noto Sans CJK SC.
 - Keep typography consistent for equivalent text.
 - Keep ordinary text at regular weight; establish hierarchy through size and position first.
 

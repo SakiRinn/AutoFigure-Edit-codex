@@ -167,7 +167,7 @@ Rich pastel保留柔和基调，同时提供充实的色彩和清楚的层次，
 
 **字体约定：**
 
-- 中文默认微软雅黑（Microsoft YaHei），缺失时依次回退到PingFang SC与Noto Sans CJK SC。
+- 中文默认等线（DengXian），缺失时依次回退到PingFang SC与Noto Sans CJK SC。
 - 英文默认Times New Roman。
 
 选定字体后，通过字号及位置建立层级，加粗须有实际强调需要。
