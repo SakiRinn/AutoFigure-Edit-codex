@@ -58,7 +58,7 @@
   - Skill随包携带默认风格 `assets/style.txt`。
     - 与仓库根目录 `style.txt` 保持一致，生图时复制到运行目录并显式传入 `--style_file`。
     - 仓库与本机安装各18个有效文件逐字节一致，两份Skill均通过 `quick_validate.py`。
-  - webide仓库为 `/root/autofigure-edit-codex`，`.env.webide-runtime` 配置GPU离线缓存与PPT运行时。sharp位于独立 `autofigure-image-runtime`，链接到PPT运行时；此前历史环境已安装STSong和Times New Roman并经fontconfig确认，对应Linux覆盖样例导出及重新导入通过；同步默认微软雅黑规则后，远端需补装Microsoft YaHei或Noto Sans CJK SC并刷新字体缓存，新默认规则尚未在远端重验。
+  - webide仓库为 `/root/autofigure-edit-codex`，`.env.webide-runtime` 配置GPU离线缓存与PPT运行时。sharp位于独立 `autofigure-image-runtime`，链接到PPT运行时；远端已同步默认微软雅黑规则与两处Skill目录，实测fontconfig已装Microsoft YaHei、Noto Sans CJK SC与Times New Roman，默认策略命中Microsoft YaHei，Linux最小中文SVG导出及重新导入预览通过（空备注、 `previewComplete:true` ）。
   - GPU启动器和SAM3运行说明见 `TUTORIAL.md`。远端真实全链路记录在 `outputs/webide-demo-001/`，此前完成H20分割、抠图和SVG优化；本次仅重验导出器。
 - 历史PII示例位于 `outputs/pii-flywheel-003/`。
   - `run.log` 记录21个图标分割与一次SVG优化，工作副本277个叶对象降至136个，26组文本合并，102个多色散点成为一个局部图片。

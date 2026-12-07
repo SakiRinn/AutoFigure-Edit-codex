@@ -257,6 +257,6 @@ webide使用已有GPU环境；运行本版前须同步桥接代码和Skill。\
 
 `.env.webide-runtime` 记录当前主机路径，和密钥配置一样留在远端本地。备份版本位于项目同级目录及 `/root/.local/share/autofigure-install-backups/20260920/`，不参与Skill扫描。
 
-历史示例已跑通生图、GPU分割、SVG优化与PPTX导出。PPTX有7个原生文本框，整片散点保留为一张局部图片，页面背景不占对象；备注为空。历史部署记录包含原始链路5项测试与Skill后处理22项测试。此前已验证SDK 0.156.1的CLI登录状态、CUDA可用性与GPU启动器帮助命令。远端此前已部署图片交接与旧版字体规则，Linux图片回传、超时清理与GPU启动器帮助检查通过；提示核对、生图验收与默认微软雅黑字体规则随仓库版本同步；本次导出器使用独立覆盖样例验证，未重跑远端真实生图至PPTX。图形轮廓和文本布局已对照渲染；原图细微纹理与原生填充、字体抗锯齿仍有差异，本示例验证远端全链路运行，未达到逐像素复刻。
+历史示例已跑通生图、GPU分割、SVG优化与PPTX导出。PPTX有7个原生文本框，整片散点保留为一张局部图片，页面背景不占对象；备注为空。历史部署记录包含原始链路5项测试与Skill后处理22项测试。此前已验证SDK 0.156.1的CLI登录状态、CUDA可用性与GPU启动器帮助命令。远端已同步图片交接、提示核对、生图验收与默认微软雅黑字体规则，Linux图片回传、超时清理与GPU启动器帮助检查通过；新版默认微软雅黑规则已于远端经最小中文SVG样例完成导出与重新导入验证，未重跑远端真实生图至PPTX。图形轮廓和文本布局已对照渲染；原图细微纹理与原生填充、字体抗锯齿仍有差异，本示例验证远端全链路运行，未达到逐像素复刻。
 
-远端此前历史环境已安装STSong与Times New Roman并通过fontconfig检查；同步默认微软雅黑规则后，远端需补装Microsoft YaHei或Noto Sans CJK SC并刷新字体缓存。sharp安装于 `/root/.local/share/autofigure-image-runtime`，由PPT运行时的node_modules符号链接引用；该独立目录避免改动已有Artifact Tool安装。Linux覆盖样例已完成导出与最终PPTX重新导入渲染。
+远端已安装Microsoft YaHei、Noto Sans CJK SC、STSong与Times New Roman，fontconfig匹配检查通过；省略 `fonts.cjk` 时默认命中Microsoft YaHei与Times New Roman。sharp安装于 `/root/.local/share/autofigure-image-runtime`，由PPT运行时的node_modules符号链接引用；该独立目录避免改动已有Artifact Tool安装。Linux中文样例已完成微软雅黑导出与最终PPTX重新导入渲染（备注为空、结构检查通过、 `previewComplete:true` ）。
